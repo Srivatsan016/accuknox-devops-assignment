@@ -4,7 +4,7 @@ URL=${1:-http://localhost:4499}
 LOG_FILE=${LOG_FILE:-app-health.log}
 timestamp=$(date '+%Y-%m-%d %H:%M:%S')
 code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 "$URL" || echo 000)
-if [ "$code" -ge 200 ] && [ "$code" -lt 400 ]; then
+if [ "$code" -eq 200 ]; then
   status="UP"
 else
   status="DOWN"

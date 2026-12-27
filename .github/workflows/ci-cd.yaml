@@ -55,5 +55,6 @@ jobs:
           kubectl apply -f k8s/service.yaml
           kubectl -n wisecow set image deployment/wisecow wisecow=wisecow:local
           kubectl -n wisecow patch deployment wisecow -p '{"spec":{"template":{"spec":{"containers":[{"name":"wisecow","imagePullPolicy":"IfNotPresent"}]}}}}'
-          kubectl -n wisecow rollout status deployment/wisecow --timeout=180s
+          kubectl -n wisecow rollout status deployment/wisecow --timeout=180s || { kubectl -n wisecow get pods; kubectl -n wisecow describe pods; kubectl -n wisecow logs -l app=wisecow --tail=50 || true; exit 1; }
           kubectl -n wisecow get pods,svc
+          kubectl -n wisecow run wisecow-test --rm -i --restart=Never --image=curlimages/curl -- curl -s http://wisecow.wisecow.svc.cluster.local | head -5

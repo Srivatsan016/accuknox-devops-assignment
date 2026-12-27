@@ -41,3 +41,16 @@ jobs:
           kubeconfig: ${{ secrets.KUBE_CONFIG }}
       - run: kubectl -n wisecow set image deployment/wisecow wisecow=${{ needs.build-and-push.outputs.image }}
       - run: kubectl -n wisecow rollout status deployment/wisecow
+  deploy-kind:
+    needs: build-and-push
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: helm/kind-action@v1
+      - run: |
+          kubectl apply -f k8s/namespace.yaml
+          kubectl apply -f k8s/deployment.yaml
+          kubectl apply -f k8s/service.yaml
+          kubectl -n wisecow set image deployment/wisecow wisecow=${{ needs.build-and-push.outputs.image }}
+          kubectl -n wisecow rollout status deployment/wisecow --timeout=180s
+          kubectl -n wisecow get pods,svc

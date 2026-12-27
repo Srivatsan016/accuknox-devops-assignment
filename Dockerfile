@@ -3,7 +3,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends fortune-mod cow
 WORKDIR /app
 COPY wisecow.sh .
 RUN chmod +x wisecow.sh && chown -R wisecow:wisecow /app
-USER wisecow
+USER 1000
 EXPOSE 4499
 HEALTHCHECK --interval=30s --timeout=3s CMD nc -z localhost 4499 || exit 1
 CMD ["./wisecow.sh"]

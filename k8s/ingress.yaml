@@ -10,10 +10,10 @@ spec:
   ingressClassName: nginx
   tls:
     - hosts:
-        - wisecow.example.com
+        - wisecow-srivatsan.duckdns.org
       secretName: wisecow-tls
   rules:
-    - host: wisecow.example.com
+    - host: wisecow-srivatsan.duckdns.org
       http:
         paths:
           - path: /

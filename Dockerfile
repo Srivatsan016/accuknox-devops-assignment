@@ -1,6 +1,7 @@
 FROM ubuntu:22.04
 RUN apt-get update && apt-get install -y --no-install-recommends fortune-mod cowsay netcat-openbsd ca-certificates && rm -rf /var/lib/apt/lists/* && useradd -m wisecow
 WORKDIR /app
+ENV PATH="/usr/games:$PATH"
 COPY wisecow.sh .
 RUN chmod +x wisecow.sh && chown -R wisecow:wisecow /app
 USER 1000

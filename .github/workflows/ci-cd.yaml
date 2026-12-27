@@ -49,7 +49,7 @@ jobs:
       - uses: helm/kind-action@v1
       - run: |
           docker build -t wisecow:local .
-          kind load docker-image wisecow:local
+          kind load docker-image wisecow:local --name chart-testing
           kubectl apply -f k8s/namespace.yaml
           kubectl apply -f k8s/deployment.yaml
           kubectl apply -f k8s/service.yaml

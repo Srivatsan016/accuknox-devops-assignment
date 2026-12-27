@@ -3,7 +3,7 @@
 ## Problem 1: Wisecow on Kubernetes with CI/CD and TLS
 - `Dockerfile` containerizes Wisecow (Ubuntu, fortune-mod, cowsay, netcat), runs as non-root, exposes port 4499, includes a healthcheck.
 - `k8s/namespace.yaml`, `k8s/deployment.yaml` (2 replicas, probes, resource limits, security context), `k8s/service.yaml` (LoadBalancer 80 -> 4499).
-- `k8s/ingress.yaml` enables TLS through NGINX Ingress + cert-manager (letsencrypt-prod), HTTP redirects to HTTPS. Replace `wisecow.example.com` with a real domain pointing to the ingress.
+- `k8s/ingress.yaml` enables TLS through NGINX Ingress + cert-manager (letsencrypt-prod), HTTP redirects to HTTPS. Domain: wisecow-srivatsan.duckdns.org
 - `.github/workflows/ci-cd.yaml` builds and pushes the image to GitHub Container Registry (GHCR) on every push to `main`. Continuous Deployment job runs when repository variable `ENABLE_CD=true` and secret `KUBE_CONFIG` are set; it updates the deployment image and waits for rollout.
 
 ### Run locally
